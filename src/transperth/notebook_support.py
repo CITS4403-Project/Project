@@ -28,9 +28,9 @@ def verify_processed(root: Path) -> dict:
 def read_result(root: Path, relative: str, **kwargs) -> pd.DataFrame:
     """Check a saved table against its family manifest and graph provenance.
 
-    Only the processed inputs are required locally: raw GTFS downloads are
-    deliberately unnecessary for the demonstration. Engine hashes remain in
-    the sidecar for audit; displaying a historical result does not rerun it.
+    The demonstration runs on the processed inputs alone and needs no raw GTFS
+    download. Engine hashes remain in the sidecar for audit; displaying a
+    historical result does not rerun it.
     """
     path = root / relative
     meta = load_meta(path)
@@ -58,7 +58,8 @@ def network_map_html(
     Coordinates are a local equirectangular projection, not a street map.
     ``failed_rounds`` uses 0 for the external trigger and positive update rounds.
     Bus lines connect verified endpoints; they do not depict bus-road geometry.
-    No tiles, CDN, external scripts or additional plotting dependency is used.
+    All assets are embedded; the map uses no tiles, CDN or external scripts and
+    needs no additional plotting dependency.
     """
     if not graph:
         raise ValueError("map requires at least one station")
@@ -104,7 +105,7 @@ def network_map_html(
     content = '''<!doctype html><html lang="en"><meta charset="utf-8">
 <style>body{font:14px system-ui;margin:0;color:#172338;background:#f8fafc}h3{margin:12px}label,button{margin:6px}button{cursor:pointer}svg{width:100%;height:470px;touch-action:none;cursor:grab}#detail{padding:10px;min-height:35px}circle:focus,circle:hover{stroke:#111;stroke-width:2}small{display:block;margin:8px;color:#475569}</style>
 <h3>__TITLE__</h3><label><input type="checkbox" data-layer="rail" checked>Rail</label><label><input type="checkbox" data-layer="bus" checked>Verified buses</label><label><input type="checkbox" data-layer="stations" checked>Stations</label><button id="reset">Reset view</button>
-<small>Drag to pan; wheel to zoom; hover or focus a station for details. North is up. Dashed links show bus endpoint connections, not road routes. Trigger: red; secondary failures: round colours; survivors: blue.</small>
+<small>Drag to pan; wheel to zoom; hover or focus a station for details. North is up. Dashed links show bus endpoint connections; they are not road routes. Trigger: red; secondary failures: round colours; survivors: blue.</small>
 <svg id="map" viewBox="0 0 750 550" role="img" aria-label="Station coordinate map"><g id="rail">__RAIL__</g><g id="bus">__BUS__</g><g id="stations">__STATIONS__</g></svg><div id="detail" aria-live="polite">Select a station.</div>
 <script>
 const svg=document.getElementById('map');let view=[0,0,750,550],drag=null;
